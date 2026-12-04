@@ -127,10 +127,10 @@ li + li { margin-top: 0.35rem; }
    navy DIMENSION wordmark readable. */
 .brand-banner-logo {
   display: block;
-  margin: calc(13.75rem * -0.0625) auto;
-  height: calc(13.75rem * 1.125); /* artwork 220px tall: DIMENSION stays readable */
+  margin: calc(12.1rem * -0.0625) auto;
+  height: calc(12.1rem * 1.125); /* about 12% smaller than before; DIMENSION stays readable */
   width: auto;
-  max-width: calc(min(20rem, 80vw) * 1.125);
+  max-width: calc(min(17.6rem, 80vw) * 1.125);
   object-fit: contain;
   background: transparent;
   filter: none !important;
@@ -151,7 +151,7 @@ li + li { margin-top: 0.35rem; }
 }
 @media (max-width: 900px) {
   .brand-banner { padding: 1.2rem 1rem 1.05rem; }
-  .brand-banner-logo { height: calc(9.5rem * 1.125); margin: calc(9.5rem * -0.0625) auto; }
+  .brand-banner-logo { height: calc(8.4rem * 1.125); margin: calc(8.4rem * -0.0625) auto; }
 }
 
 /* Sticky nav row only (banner does not stick) */
@@ -2005,3 +2005,65 @@ body.lightbox-open {
     max-width: 380px;
   }
 }
+
+
+/* Service links strip under the nav (4 Dec 2026) */
+.service-strip {
+  background: var(--off-white);
+  border-bottom: 1px solid var(--gray-100);
+  padding: 0.6rem 0;
+}
+.service-strip-row {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.5rem;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+  padding: 0.1rem 0.15rem;
+}
+.service-strip-row::-webkit-scrollbar { display: none; }
+@media (min-width: 768px) {
+  .service-strip-row { justify-content: center; }
+}
+.service-chip {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.875rem;
+  line-height: 1.2;
+  padding: 0.45rem 0.9rem;
+  border: 1px solid var(--gray-200);
+  border-radius: 999px;
+  background: var(--white);
+  color: var(--navy);
+  text-decoration: none;
+  white-space: nowrap;
+  flex: 0 0 auto;
+  scroll-snap-align: start;
+  -webkit-tap-highlight-color: transparent;
+}
+.service-chip:hover {
+  border-color: var(--teal);
+  color: var(--teal-dark);
+}
+.service-chip:focus-visible {
+  border-color: var(--teal);
+  outline: 3px solid rgba(91, 158, 146, 0.45);
+  outline-offset: 2px;
+}
+.service-chip[aria-current="page"] {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: var(--white);
+}
+.card-grid.card-grid-services { grid-template-columns: 1fr; }
+@media (min-width: 700px) {
+  .card-grid.card-grid-services { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1000px) {
+  .card-grid.card-grid-services { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+.card-grid-services .card p { min-height: 0; }

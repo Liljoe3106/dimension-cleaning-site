@@ -245,7 +245,18 @@ HEADER = '''  <a class="skip-link" href="#main">Skip to content</a>
         </nav>
       </div>
     </div>
-  </header>'''
+  </header>
+  <div class="service-strip">
+    <div class="container">
+      <nav class="service-strip-row" aria-label="Services">
+        <a class="service-chip" href="/gutter-cleaning/" data-nav="gutter-cleaning">Gutters</a>
+        <a class="service-chip" href="/soffits-fascias/" data-nav="soffits-fascias">Soffits &amp; fascias</a>
+        <a class="service-chip" href="/drive-patio/" data-nav="drive-patio">Drive &amp; patio</a>
+        <a class="service-chip" href="/roof-cleaning/" data-nav="roof-cleaning">Roof</a>
+        <a class="service-chip" href="/care-plan/" data-nav="care-plan">Care plan</a>
+      </nav>
+    </div>
+  </div>'''
 
 CONSENT_JS = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'assets', 'js', 'consent.js'), encoding='utf-8').read()
 
@@ -377,7 +388,7 @@ def page(title, description, nav_id, body, *, schema=False, schema_json=None, ca
   <meta name="theme-color" content="#ffffff">
   <meta name="color-scheme" content="light only">
   <meta name="supported-color-schemes" content="light">
-  <link rel="stylesheet" href="/assets/css/styles.css?v=grid1">{schema_block}
+  <link rel="stylesheet" href="/assets/css/styles.css?v=strip1">{schema_block}
 </head>
 <body>
 {header}
@@ -421,23 +432,26 @@ home_body = f'''    <section class="page-hero">
     <section class="section">
       <div class="container">
         <h2>What we do</h2>
-        <div class="card-grid">
+        <div class="card-grid card-grid-services">
           <article class="card">
             <h3>Gutters</h3>
-            <p>From £54. Full gutter run vacuumed, downpipes checked and cleared, before and after photos sent to you, and a free condition note on your fascias, soffits and roof moss.</p>
-            <p class="mt-1"><strong>30-day overflow guarantee.</strong> If your gutters overflow within 30 days because of a blockage I missed, I'll come back and sort it free.</p>
-            <p class="mt-1">Commercial and business premises: £5 per metre, up to two storeys.</p>
+            <p>Cleared gutters and downpipes. Photos sent to you.</p>
             <p class="mt-1"><a href="/gutter-cleaning/">Gutter cleaning →</a></p>
           </article>
           <article class="card">
-            <h3>Care plan</h3>
-            <p>Two gutter visits a year. 15% off other services.</p>
-            <p class="mt-1"><a href="/care-plan/">Care plan →</a></p>
+            <h3>Soffits &amp; fascias</h3>
+            <p>Usually done with the gutters, so the whole eaves line looks finished.</p>
+            <p class="mt-1"><a href="/soffits-fascias/">Soffits &amp; fascias →</a></p>
           </article>
           <article class="card">
-            <h3>Drive, patio &amp; roof</h3>
-            <p>Measured on site. Roof work is scrape and softwash.</p>
-            <p class="mt-1"><a href="/drive-patio/">Drive &amp; patio →</a> · <a href="/roof-cleaning/">Roof →</a></p>
+            <h3>Drive &amp; patio</h3>
+            <p>Price from the surface and the size. Measured on site.</p>
+            <p class="mt-1"><a href="/drive-patio/">Drive &amp; patio →</a></p>
+          </article>
+          <article class="card">
+            <h3>Roof</h3>
+            <p>Moss and weathered tiles, measured on site.</p>
+            <p class="mt-1"><a href="/roof-cleaning/">Roof →</a></p>
           </article>
         </div>
       </div>
