@@ -1,32 +1,79 @@
 {
   "source_url": "https://share.google/9QR0ZfozypxOPySyf",
   "business_name": "Dimension Exterior Cleaning",
-  "rating": 5.0,
-  "review_count": 4,
+  "place_id": "ChIJ5x9s7ZyS8SQRBjkNzl6JG2M",
+  "rating": 5,
+  "review_count": 7,
+  "scraped_at": "2026-12-05T13:12:18.019Z",
+  "homepage_authors": [
+    "Jacqui Shuttleworth",
+    "Mark Winter",
+    "Peter",
+    "M"
+  ],
   "reviews": [
+    {
+      "author": "Peter",
+      "rating": 5,
+      "text": "Joe has cleaned our gutters and drive a few times now and each time has been exceptional and professional.  He's one of the good guys!",
+      "date": "9 minutes ago",
+      "published_at": "2026-12-05T13:02:38.710Z",
+      "review_id": "Ci9DQUlRQUNvZENodHljRjlvT25WUldEaGFhMVo1V1RKRk1sUmZZV2hDZFVkZlRXYxAB",
+      "origin": "Google"
+    },
+    {
+      "author": "Jacqui Shuttleworth",
+      "rating": 5,
+      "text": "Lovely guy Joe who’s very pleasant and honest and came on time when promised.\nWe live in a big old house and he managed to clean out our gutters and took pictures of them before and after.\nI would highly recommend him.",
+      "date": "48 minutes ago",
+      "published_at": "2026-12-05T12:24:05.475Z",
+      "review_id": "Ci9DQUlRQUNvZENodHljRjlvT2pCYVpucFRaV1YwUVVkNVRUSjZaM1ZQTFdwZlZFRRAB",
+      "origin": "Google"
+    },
+    {
+      "author": "Jimmy S",
+      "rating": 5,
+      "text": "Excellent helpful and efficient service\nVery good value for money\nNo hesitation in recommending\nJim Stephenson, Crosspool",
+      "date": "3 hours ago",
+      "published_at": "2026-12-05T09:23:00.008Z",
+      "review_id": "Ci9DQUlRQUNvZENodHljRjlvT21WamJWSTNkVE5GYTAxcU9FTnRXbnBvYkZoT01HYxAB",
+      "origin": "Google"
+    },
     {
       "author": "Carol",
       "rating": 5,
       "text": "Done an excellent job !! Reliable and efficient , very nice man , will definitely have more work done by him .",
-      "date": "2 months ago"
+      "date": "5 months ago",
+      "published_at": "2026-07-04T19:06:05.766Z",
+      "review_id": "Ci9DQUlRQUNvZENodHljRjlvT21kQmJqRm1PRkZxTnpRM1pHWm5kWGwxZFVaQlZVRRAB",
+      "origin": "Google"
     },
     {
       "author": "Mark Winter",
       "rating": 5,
       "text": "Joe did an excellent job cleaning out a huge amount of rubbish in our gutters at a fair price. I also asked him to remove the gutter hedgehogs (which he did). He arrived on time, cleaned up well afterwards, and was meticulous about everything. No hesitation at all in recommending his services and we definitely will ask him to come back next year.",
-      "date": "a year ago"
-    },
-    {
-      "author": "M",
-      "rating": 5,
-      "text": "Excellent service with a fair price! Joe cleaned our gutters, driveway and patio, I highly recommend and I will be booking in the near future!",
-      "date": "a year ago"
+      "date": "a year ago",
+      "published_at": "2025-02-23T12:58:16.864Z",
+      "review_id": "ChdDSUhNMG9nS0VJQ0FnTURnb3VEYjB3RRAB",
+      "origin": "Google"
     },
     {
       "author": "Sam Lucas",
       "rating": 5,
       "text": "Great service from Joe getting my driveway clean, looks amazing thank you!",
-      "date": "a year ago"
+      "date": "2 years ago",
+      "published_at": "2024-10-06T09:49:43.116Z",
+      "review_id": "ChdDSUhNMG9nS0VJQ0FnSURudnJXNWhRRRAB",
+      "origin": "Google"
+    },
+    {
+      "author": "M",
+      "rating": 5,
+      "text": "Excellent service with a fair price! Joe cleaned our gutters, driveway and patio, I highly recommend and I will be booking in the near future!",
+      "date": "2 years ago",
+      "published_at": "2024-10-05T22:52:15.190Z",
+      "review_id": "ChdDSUhNMG9nS0VJQ0FnSURuenEzcHRRRRAB",
+      "origin": "Google"
     }
   ]
 }

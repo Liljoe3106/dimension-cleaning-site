@@ -181,6 +181,13 @@ _REVIEWS_DATA = json.loads((ROOT / "google-reviews.json").read_text(encoding="ut
 REVIEWS = _REVIEWS_DATA["reviews"]
 REVIEW_RATING = _REVIEWS_DATA["rating"]
 REVIEW_COUNT = _REVIEWS_DATA["review_count"]
+_HOMEPAGE_AUTHORS = _REVIEWS_DATA.get("homepage_authors") or [r["author"] for r in REVIEWS]
+_REVIEWS_BY_AUTHOR = {r["author"]: r for r in REVIEWS}
+_missing_homepage = [a for a in _HOMEPAGE_AUTHORS if a not in _REVIEWS_BY_AUTHOR]
+if _missing_homepage:
+    raise SystemExit(f"Unknown homepage review author(s): {_missing_homepage}")
+HOMEPAGE_REVIEWS = [_REVIEWS_BY_AUTHOR[a] for a in _HOMEPAGE_AUTHORS]
+REVIEWS_SUMMARY = f"Rated {REVIEW_RATING} from {REVIEW_COUNT} Google reviews."
 
 
 def stars_html(rating=5):
@@ -193,7 +200,7 @@ def testimonial_cards_html(reviews=None):
     cards = []
     for r in reviews:
         author = html.escape(r["author"])
-        body = html.escape(r["text"])
+        body = html.escape(r["text"]).replace("\n", "<br>")
         cards.append(
             f'<blockquote class="testimonial">'
             f'<p class="testimonial-text">{body}</p>'
@@ -328,6 +335,13 @@ LOCAL_BUSINESS_SCHEMA = f'''{{
     "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],
     "opens": "08:00",
     "closes": "19:00"
+  }},
+  "aggregateRating": {{
+    "@type": "AggregateRating",
+    "ratingValue": {json.dumps(REVIEW_RATING)},
+    "bestRating": "5",
+    "worstRating": "1",
+    "reviewCount": {json.dumps(REVIEW_COUNT)}
   }}
 }}'''
 
@@ -532,9 +546,9 @@ home_body = f'''    <section class="page-hero">
     <section class="section section-alt" id="reviews">
       <div class="container">
         <h2>What customers say</h2>
-        <p class="muted mb-2">Real Google reviews.</p>
+        <p class="muted mb-2">{REVIEWS_SUMMARY}</p>
         <div class="testimonials">
-          {testimonial_cards_html()}
+          {testimonial_cards_html(HOMEPAGE_REVIEWS)}
         </div>
         <p class="mt-2 testimonials-links">
           <a href="/reviews/">See all reviews →</a>
@@ -1450,7 +1464,7 @@ write("privacy/index.html", page(
 reviews_body = f'''    <section class="page-hero">
       <div class="container">
         <h1>Google reviews</h1>
-        <p class="sub">Real Google reviews for Dimension Exterior Cleaning.</p>
+        <p class="sub">{REVIEWS_SUMMARY}</p>
         <p class="mt-2">
           <a class="btn btn-primary btn-lg" href="{GOOGLE_REVIEWS_URL}" target="_blank" rel="noopener noreferrer">See all on Google →</a>
         </p>
