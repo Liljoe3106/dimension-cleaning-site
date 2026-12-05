@@ -187,7 +187,7 @@ _missing_homepage = [a for a in _HOMEPAGE_AUTHORS if a not in _REVIEWS_BY_AUTHOR
 if _missing_homepage:
     raise SystemExit(f"Unknown homepage review author(s): {_missing_homepage}")
 HOMEPAGE_REVIEWS = [_REVIEWS_BY_AUTHOR[a] for a in _HOMEPAGE_AUTHORS]
-REVIEWS_SUMMARY = f"Rated {REVIEW_RATING} from {REVIEW_COUNT} Google reviews."
+REVIEWS_SUMMARY = "Straight from our Google reviews."
 
 
 def stars_html(rating=5):
@@ -335,13 +335,6 @@ LOCAL_BUSINESS_SCHEMA = f'''{{
     "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],
     "opens": "08:00",
     "closes": "19:00"
-  }},
-  "aggregateRating": {{
-    "@type": "AggregateRating",
-    "ratingValue": {json.dumps(REVIEW_RATING)},
-    "bestRating": "5",
-    "worstRating": "1",
-    "reviewCount": {json.dumps(REVIEW_COUNT)}
   }}
 }}'''
 
