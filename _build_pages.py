@@ -13,13 +13,19 @@ WEB3FORMS_KEY = _W3F_ENV if re.fullmatch(r"[0-9a-fA-F-]{36}", _W3F_ENV) else "e7
 
 ROOT = Path(__file__).resolve().parent
 
-# Gutter round landing page (/gutter-round/) season switch: "autumn" (Sep to Dec) or "spring" (Mar to Jun).
+# Non-booking gutter-round page copy (headline, problem, meta) still uses this
+# build-time switch. Booking lines on the home page and /gutter-round/ are
+# switched in the browser by month (see assets/js/main.js), so they do not go
+# stale between deploys. The HTML default is the December wording (booking
+# from January), which is correct without JavaScript in December. January to
+# February, spring (March to August) and autumn (September to November) are
+# filled in by the script.
 SEASON = "autumn"
-# Short home page hero line, follows SEASON so it stays right out of season.
-HOME_ROUND_LINE = {
-    "autumn": "The autumn gutter round is booking now.",
-    "spring": "The spring gutter round is booking now.",
-}
+HOME_ROUND_LINE_DEFAULT = "Now booking the winter gutter round from January."
+ROUND_SUBHEAD_BOOKING_DEFAULT = "I'm now booking the winter gutter round from January."
+ROUND_SUBHEAD_REST = " Full run vacuumed, downpipes checked and cleared, before and after photos sent to you, and a 30-day overflow guarantee. From £54."
+ROUND_AREAS_DEFAULT = "I'm now booking the winter round in S2, S8, S9, S10, S13 and S20, plus Aston and Mosborough, from January. Book before it fills and you're on the next run."
+ROUND_CTA_DEFAULT = "Tell me your house size and postcode and you'll get a guide price straight away. I'll confirm your slot on the winter round from January."
 
 
 def picture(stem, alt, width, height, class_name=""):
@@ -293,7 +299,7 @@ FOOTER = f'''  <footer class="site-footer">
     <a class="mb-wa" href="https://wa.me/{PHONE_WA}" target="_blank" rel="noopener">WhatsApp</a>
     <a class="mb-quote" href="/get-a-quote/">Get a quote</a>
   </nav>
-  <script src="/assets/js/main.js?v=grid1" defer></script>
+  <script src="/assets/js/main.js?v=seasonal1" defer></script>
   <script>
 {CONSENT_JS}  </script>'''
 
@@ -426,7 +432,7 @@ home_body = f'''    <section class="page-hero">
           <a class="btn btn-secondary btn-lg" href="/care-plan/">See the care plan from £76/year</a>
           <a class="btn btn-secondary btn-lg" href="/get-a-quote/">Get a guide price</a>
         </div>
-        <p class="hero-note"><a href="/gutter-round/">{HOME_ROUND_LINE[SEASON]}</a></p>
+        <p class="hero-note"><a href="/gutter-round/" data-seasonal="home-round">{html.escape(HOME_ROUND_LINE_DEFAULT, quote=False)}</a></p>
       </div>
     </section>
 
@@ -1492,25 +1498,21 @@ write("reviews/index.html", page(
 ))
 
 # —— GUTTER ROUND (seasonal landing page) ——
-# Season is chosen by SEASON near the top of this file. Only these blocks swap.
+# Headline, problem and meta still follow SEASON at build time. Booking lines
+# (subhead opening, areas line, CTA line) are client-side; see the defaults
+# near the top of this file and assets/js/main.js.
 GUTTER_ROUND_SEASONAL = {
     "autumn": {
         "meta": "Gutters vacuum cleared before the winter rain. Downpipes checked and cleared, before and after photos, 30-day overflow guarantee. From £54.",
         "headline": "Gutters cleared before the winter rain.",
-        "subhead": "I'm booking the autumn gutter round now. Full run vacuumed, downpipes checked and cleared, before and after photos sent to you, and a 30-day overflow guarantee. From £54.",
         "problem_intro": "Leaves come down, land in the gutter and sit on top of the moss and grit that's already there. A few weeks of rain turns it into sludge that blocks the outlet. Then the first proper winter downpour has nowhere to go but over the edge and down your wall.",
-        "round_line": "I'm booking the autumn round in S2, S8, S9, S10, S13 and S20, plus Aston and Mosborough, now. Book before it fills and you're on the next run.",
         "cta_heading": "Get them done before the winter rain.",
-        "cta_line": "Tell me your house size and postcode and you'll get a guide price straight away. I'll confirm your slot on the autumn round.",
     },
     "spring": {
         "meta": "Clear the winter build-up out of your gutters before spring growth takes hold. Downpipes checked and cleared, before and after photos, 30-day overflow guarantee. From £54.",
         "headline": "Clear the winter build-up before spring growth takes hold.",
-        "subhead": "I'm booking the spring gutter round now. Moss, roof grit and seedlings vacuumed out, downpipes checked and cleared, before and after photos sent to you, and a 30-day overflow guarantee. From £54.",
         "problem_intro": "Over winter, gutters fill with moss off the roof, roof grit and whatever leaves were left. By spring there are seedlings and weeds growing in it. Once something has rooted in, it holds water and blocks the outlets, and the summer storms find the weak spot.",
-        "round_line": "I'm booking the spring round in S2, S8, S9, S10, S13 and S20, plus Aston and Mosborough, now. Book before it fills and you're on the next run, with the winter muck out before the growing season.",
         "cta_heading": "Get the winter build-up out before it takes root.",
-        "cta_line": "Tell me your house size and postcode and you'll get a guide price straight away. I'll confirm your slot on the spring round.",
     },
 }
 if SEASON not in GUTTER_ROUND_SEASONAL:
@@ -1522,7 +1524,7 @@ _gr_review = testimonial_cards_html([r for r in REVIEWS if r["author"] == "Mark 
 gutter_round_body = f'''    <section class="page-hero">
       <div class="container">
         <h1>{_gr["headline"]}</h1>
-        <p class="sub">{_gr["subhead"]}</p>
+        <p class="sub"><span data-seasonal="round-subhead">{html.escape(ROUND_SUBHEAD_BOOKING_DEFAULT, quote=False)}</span>{html.escape(ROUND_SUBHEAD_REST, quote=False)}</p>
         <div class="hero-ctas">
           <a class="btn btn-primary btn-lg" href="{GR_QUOTE_URL}">Get my gutter price</a>
           <a class="btn btn-secondary btn-lg" href="tel:{PHONE_TEL}">Call or WhatsApp {PHONE_DISPLAY}</a>
@@ -1635,7 +1637,7 @@ gutter_round_body = f'''    <section class="page-hero">
     <section class="section">
       <div class="container">
         <div class="callout-plain">
-          <p>{_gr["round_line"]}</p>
+          <p data-seasonal="round-areas">{html.escape(ROUND_AREAS_DEFAULT, quote=False)}</p>
           <p class="mt-1">Not on that list? <a href="/contact/">Send me your postcode</a> and I'll tell you if you're on the route.</p>
         </div>
       </div>
@@ -1670,7 +1672,7 @@ gutter_round_body = f'''    <section class="page-hero">
     <section class="cta-band">
       <div class="container">
         <h2>{_gr["cta_heading"]}</h2>
-        <p>{_gr["cta_line"]}</p>
+        <p data-seasonal="round-cta">{html.escape(ROUND_CTA_DEFAULT, quote=False)}</p>
         <div class="hero-ctas mt-2" style="justify-content:center">
           <a class="btn btn-primary btn-lg" href="{GR_QUOTE_URL}">Get my gutter price</a>
           <a class="btn btn-secondary btn-lg" href="tel:{PHONE_TEL}">Call or WhatsApp {PHONE_DISPLAY}</a>

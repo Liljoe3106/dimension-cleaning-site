@@ -542,7 +542,59 @@
     });
   }
 
+  // Gutter-round booking lines: swap by calendar month so the copy does not
+  // go stale between deploys. December says "from January"; January and
+  // February say "booking now". HTML already has the December wording as the
+  // no-JS default. window.dimApplySeasonalLines(date) is a test hook.
+  var SEASONAL_LINES = {
+    'home-round': {
+      autumn: 'The autumn gutter round is booking now.',
+      'winter-from': 'Now booking the winter gutter round from January.',
+      'winter-now': 'The winter gutter round is booking now.',
+      spring: 'The spring gutter round is booking now.'
+    },
+    'round-subhead': {
+      autumn: "I'm booking the autumn gutter round now.",
+      'winter-from': "I'm now booking the winter gutter round from January.",
+      'winter-now': "I'm booking the winter gutter round now.",
+      spring: "I'm booking the spring gutter round now."
+    },
+    'round-areas': {
+      autumn: "I'm booking the autumn round in S2, S8, S9, S10, S13 and S20, plus Aston and Mosborough, now. Book before it fills and you're on the next run.",
+      'winter-from': "I'm now booking the winter round in S2, S8, S9, S10, S13 and S20, plus Aston and Mosborough, from January. Book before it fills and you're on the next run.",
+      'winter-now': "I'm booking the winter round in S2, S8, S9, S10, S13 and S20, plus Aston and Mosborough, now. Book before it fills and you're on the next run.",
+      spring: "I'm booking the spring round in S2, S8, S9, S10, S13 and S20, plus Aston and Mosborough, now. Book before it fills and you're on the next run, with the winter muck out before the growing season."
+    },
+    'round-cta': {
+      autumn: "Tell me your house size and postcode and you'll get a guide price straight away. I'll confirm your slot on the autumn round.",
+      'winter-from': "Tell me your house size and postcode and you'll get a guide price straight away. I'll confirm your slot on the winter round from January.",
+      'winter-now': "Tell me your house size and postcode and you'll get a guide price straight away. I'll confirm your slot on the winter round.",
+      spring: "Tell me your house size and postcode and you'll get a guide price straight away. I'll confirm your slot on the spring round."
+    }
+  };
+
+  function seasonalKey(date) {
+    var month = date.getMonth();
+    if (month >= 8 && month <= 10) return 'autumn';
+    if (month === 11) return 'winter-from';
+    if (month === 0 || month === 1) return 'winter-now';
+    return 'spring';
+  }
+
+  function applySeasonalLines(date) {
+    var when = date instanceof Date && !isNaN(date.getTime()) ? date : new Date();
+    var key = seasonalKey(when);
+    document.querySelectorAll('[data-seasonal]').forEach(function (el) {
+      var id = el.getAttribute('data-seasonal');
+      var map = SEASONAL_LINES[id];
+      if (!map || !map[key]) return;
+      el.textContent = map[key];
+    });
+  }
+  window.dimApplySeasonalLines = applySeasonalLines;
+
   function boot() {
+    applySeasonalLines(new Date());
     initGallerySliders();
     initGalleryBrowse();
     initGalleryLightbox();
