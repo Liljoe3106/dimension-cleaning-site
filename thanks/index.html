@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Thanks for choosing Dimension | Dimension Exterior Cleaning</title>
+  <style>
+    @font-face {
+      font-family: "Montserrat";
+      src: url("fonts/Montserrat-VariableFont_wght.ttf") format("truetype");
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: swap;
+    }
+    :root {
+      --navy: #19262F;
+      --slate: #4A5C65;
+      --teal: #5B9E92;
+      --teal-dark: #4A8076;
+      --teal-hover: #3E6D64;
+      --teal-light: #E6F0EF;
+      --white: #ffffff;
+      --off-white: #f7fafa;
+      --gray-100: #e2e8ea;
+      --radius: 12px;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      background: var(--off-white);
+      color: var(--navy);
+      font-family: "Montserrat", system-ui, -apple-system, "Segoe UI", sans-serif;
+      border-top: 4px solid var(--teal);
+    }
+    .page {
+      width: min(440px, 100%);
+      margin: 0 auto;
+      padding: 28px 20px 36px;
+    }
+    .logo {
+      display: block;
+      width: min(210px, 62vw);
+      height: auto;
+      margin: 8px auto 22px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 1.65rem;
+      line-height: 1.25;
+      font-weight: 650;
+      letter-spacing: -0.01em;
+      text-align: center;
+    }
+    .lead {
+      margin: 0 0 26px;
+      text-align: center;
+      color: var(--slate);
+      font-size: 1rem;
+      line-height: 1.45;
+      font-weight: 500;
+    }
+    .actions {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 64px;
+      padding: 16px 18px;
+      border-radius: var(--radius);
+      font-family: inherit;
+      font-size: 1.08rem;
+      font-weight: 650;
+      letter-spacing: 0.01em;
+      text-align: center;
+      text-decoration: none;
+      cursor: pointer;
+      border: 2px solid transparent;
+      line-height: 1.25;
+    }
+    .btn-primary {
+      background: var(--teal);
+      color: var(--white);
+    }
+    .btn-primary:hover, .btn-primary:focus-visible { background: var(--teal-hover); }
+    .btn-outline {
+      background: var(--white);
+      color: var(--navy);
+      border-color: var(--navy);
+    }
+    .btn-outline:hover, .btn-outline:focus-visible { background: var(--teal-light); }
+    .btn:focus-visible {
+      outline: 3px solid var(--teal);
+      outline-offset: 2px;
+    }
+    .refer-panel {
+      display: none;
+      margin-top: 4px;
+      padding: 14px;
+      background: var(--white);
+      border: 1px solid var(--gray-100);
+      border-radius: var(--radius);
+    }
+    .refer-panel.open { display: block; }
+    .refer-panel p {
+      margin: 0 0 12px;
+      text-align: center;
+      color: var(--slate);
+      font-size: 0.92rem;
+      font-weight: 500;
+    }
+    .choice {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .choice .btn { min-height: 56px; font-size: 1rem; }
+    .btn-whatsapp {
+      background: #128C7E;
+      color: #fff;
+    }
+    .btn-whatsapp:hover, .btn-whatsapp:focus-visible { background: #0e7268; }
+    .foot {
+      margin: 28px 0 0;
+      text-align: center;
+      color: var(--slate);
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+    .foot a { color: var(--teal-dark); }
+    @media (min-width: 720px) {
+      .page { padding-top: 48px; }
+      .logo { width: 230px; }
+      h1 { font-size: 1.9rem; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <img class="logo" src="dimension-logo-light-garments.svg" width="230" height="208" alt="Dimension Exterior Cleaning">
+    <h1>Thanks for choosing Dimension</h1>
+    <p class="lead">Settle your bill, leave a review, or refer a friend or neighbour.</p>
+
+    <div class="actions">
+      <a class="btn btn-primary" href="https://paypal.me/dimensioncleaning">Settle your bill</a>
+      <a class="btn btn-outline" href="https://search.google.com/local/writereview?placeid=ChIJ5x9s7ZyS8SQRBjkNzl6JG2M">Leave a review</a>
+      <button class="btn btn-outline" type="button" id="refer-toggle" aria-expanded="false" aria-controls="refer-panel">Refer a friend/neighbour</button>
+
+      <div class="refer-panel" id="refer-panel" hidden>
+        <p>Choose how you would like to refer them.</p>
+        <div class="choice">
+          <a class="btn btn-whatsapp" id="wa-share" href="https://wa.me/?text=Hi%2C%20I%20had%20my%20gutters%20done%20by%20Dimension%20Exterior%20Cleaning%20and%20thought%20you%20might%20want%20them%20to%20have%20a%20look.%20Here's%20their%20site%3A%20https%3A%2F%2Fdimensioncleaning.co.uk">Share on WhatsApp</a>
+          <a class="btn btn-outline" id="email-details" href="mailto:joe@dimensioncleaning.co.uk?subject=Referral&body=My%20name%3A%0AMy%20address%3A%0ATheir%20name%3A%0ATheir%20phone%20or%20email%3A%0ATheir%20address%3A%0AAnything%20else%3A">Email Joe the details</a>
+        </div>
+      </div>
+    </div>
+
+    <p class="foot"><a href="https://dimensioncleaning.co.uk">dimensioncleaning.co.uk</a></p>
+  </main>
+  <script>
+    (function () {
+      var toggle = document.getElementById("refer-toggle");
+      var panel = document.getElementById("refer-panel");
+      toggle.addEventListener("click", function () {
+        var open = panel.classList.toggle("open");
+        panel.hidden = !open;
+        toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      });
+    })();
+  </script>
+</body>
+</html>
