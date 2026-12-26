@@ -2067,3 +2067,40 @@ body.lightbox-open {
   .card-grid.card-grid-services { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 .card-grid-services .card p { min-height: 0; }
+
+
+/* Funnel preview: homepage service choice */
+.funnel-choices {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+.funnel-choice {
+  display: block;
+  text-align: left;
+  text-decoration: none;
+  color: #19262F;
+  background: #fff;
+  border: 1px solid #d5dee3;
+  border-left: 4px solid #5B9E92;
+  border-radius: 10px;
+  padding: 0.9rem 1rem;
+}
+.funnel-choice strong {
+  display: block;
+  font-size: 1.05rem;
+  color: #19262F;
+}
+.funnel-choice span {
+  display: block;
+  margin-top: 0.25rem;
+  color: #19262F;
+  font-weight: 500;
+}
+.funnel-choice:hover,
+.funnel-choice:focus-visible {
+  border-color: #5B9E92;
+}
+@media (min-width: 760px) {
+  .funnel-choices { grid-template-columns: 1fr 1fr; }
+}

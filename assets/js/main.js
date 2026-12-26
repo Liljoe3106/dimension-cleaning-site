@@ -548,22 +548,22 @@
   // no-JS default. window.dimApplySeasonalLines(date) is a test hook.
   var SEASONAL_LINES = {
     'home-round': {
-      autumn: 'The autumn gutter round is booking now.',
-      'winter-from': 'Now booking the winter gutter round from January.',
-      'winter-now': 'The winter gutter round is booking now.',
-      spring: 'The spring gutter round is booking now.'
+      autumn: 'The autumn gutter round starts now.',
+      'winter-from': 'The winter gutter round starts from January.',
+      'winter-now': 'The winter gutter round is on now.',
+      spring: 'The spring gutter round is on now.'
     },
     'round-subhead': {
-      autumn: "I'm booking the autumn gutter round now.",
-      'winter-from': "I'm now booking the winter gutter round from January.",
-      'winter-now': "I'm booking the winter gutter round now.",
-      spring: "I'm booking the spring gutter round now."
+      autumn: "The autumn gutter round starts now.",
+      'winter-from': "The winter gutter round starts from January.",
+      'winter-now': "The winter gutter round is on now.",
+      spring: "The spring gutter round is on now."
     },
     'round-areas': {
-      autumn: "I'm booking the autumn round in S2, S8, S9, S10, S13 and S20, plus Aston and Mosborough, now. Book before it fills and you're on the next run.",
-      'winter-from': "I'm now booking the winter round in S2, S8, S9, S10, S13 and S20, plus Aston and Mosborough, from January. Book before it fills and you're on the next run.",
-      'winter-now': "I'm booking the winter round in S2, S8, S9, S10, S13 and S20, plus Aston and Mosborough, now. Book before it fills and you're on the next run.",
-      spring: "I'm booking the spring round in S2, S8, S9, S10, S13 and S20, plus Aston and Mosborough, now. Book before it fills and you're on the next run, with the winter muck out before the growing season."
+      autumn: "The autumn round is on in S2, S8, S9, S10, S13 and S20, plus Aston and Mosborough, now. Ask for a price and I'll confirm a day on the next run.",
+      'winter-from': "The winter round starts in S2, S8, S9, S10, S13 and S20, plus Aston and Mosborough, from January. Ask for a price and I'll confirm a day on the next run.",
+      'winter-now': "The winter round is on in S2, S8, S9, S10, S13 and S20, plus Aston and Mosborough, now. Ask for a price and I'll confirm a day on the next run.",
+      spring: "The spring round is on in S2, S8, S9, S10, S13 and S20, plus Aston and Mosborough, now. Ask for a price and I'll confirm a day on the next run, with the winter muck out before the growing season."
     },
     'round-cta': {
       autumn: "Tell me your house size and postcode and you'll get a guide price straight away. I'll confirm your slot on the autumn round.",
